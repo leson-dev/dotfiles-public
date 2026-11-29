@@ -11,6 +11,9 @@ end
 # Homebrew
 set -gx PATH /opt/homebrew/bin $PATH
 
+# Neovim from bob (nightly), ahead of Homebrew's neovim
+set -gx PATH ~/.local/share/bob/nvim-bin $PATH
+
 # Android SDK
 set -gx ANDROID_HOME $HOME/Library/Android/sdk
 set -gx PATH $PATH $ANDROID_HOME/emulator $ANDROID_HOME/tools $ANDROID_HOME/platform-tools
