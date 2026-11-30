@@ -83,6 +83,13 @@ vim.opt.findfunc = "v:lua.FindFiles"
 -- :grep respects .gitignore (the default "-uu" also searches node_modules and vendor)
 vim.opt.grepprg = "rg --vimgrep --smart-case"
 
+-- :Grep searches the text literally and skips the shell, so -> $ ( % # | need no quoting
+vim.api.nvim_create_user_command("Grep", function(o)
+	local cmd = vim.list_extend(vim.split(vim.o.grepprg, " "), { "--fixed-strings", "--", o.args })
+	vim.fn.setqflist({}, " ", { lines = vim.fn.systemlist(cmd), efm = vim.o.grepformat, title = "Grep " .. o.args })
+	vim.cmd("cwindow")
+end, { nargs = 1 })
+
 -- Floating cmdline and messages
 require("vim._core.ui2").enable()
 vim.opt.messagesopt = "hit-enter,history:500,progress:c,timeout:5000"
@@ -100,7 +107,7 @@ map("n", "sl", "<C-w>l")
 
 -- Find files, grep, buffers, current folder
 map("n", ";f", ":find ", { desc = "Find files" })
-map("n", ";r", ":silent grep! ", { desc = "Grep" })
+map("n", ";r", ":Grep ", { desc = "Grep" })
 map("n", "\\\\", ":buffer ", { desc = "List buffers" })
 map("n", "sf", "<Plug>(nvim-dir-up)", { desc = "Open the current file's folder" })
 
@@ -237,7 +244,7 @@ autocmd("BufReadPost", {
 
 autocmd("TextYankPost", {
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
