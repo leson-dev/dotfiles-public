@@ -34,12 +34,16 @@ vim.opt.smartcase = true
 -- 16 ANSI colors, so the default colorscheme is drawn with Rex's theme palette
 vim.opt.termguicolors = false
 -- The default colorscheme only colors strings, identifiers and functions; color a few more from the ANSI palette
-for group, color in pairs({ Comment = 8, Statement = 1, Type = 3, Constant = 13, PreProc = 5 }) do
+for group, color in pairs({ Comment = 8, Statement = 1, Type = 3, Constant = 13, PreProc = 5, NonText = 8, LineNr = 8 }) do
 	vim.api.nvim_set_hl(0, group, { ctermfg = color, bold = group == "Statement" })
 end
 -- Rex's extended palette (16-255) also follows the theme: 234-236 = greys just above the background, 18 = background tinted blue.
--- Replaces the white (reverse) backgrounds the default colorscheme uses in 16-color mode.
-for group, bg in pairs({ CursorLine = 235, Visual = 18, Pmenu = 236, PmenuSel = 18, StatusLine = 236, StatusLineNC = 234 }) do
+-- Replaces the white (reverse), bright ANSI or truecolor-only backgrounds the default colorscheme uses in 16-color mode;
+-- codediff takes its added-line color from DiffAdd. 17/19 = blue tints, 22 = green tint.
+for group, bg in pairs({
+	CursorLine = 235, Visual = 18, Pmenu = 236, PmenuSel = 18, StatusLine = 236, StatusLineNC = 234,
+	DiffAdd = 22, DiffChange = 17, DiffText = 19, MatchParen = 239, Folded = 234,
+}) do
 	vim.api.nvim_set_hl(0, group, { ctermbg = bg })
 end
 vim.opt.signcolumn = "yes"
