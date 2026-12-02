@@ -51,7 +51,6 @@ Installed as Homebrew casks:
 - [Tide](https://github.com/IlanCosman/tide) - Shell theme
 - [z for fish](https://github.com/jethrokuan/z) - Directory jumping
 - [Eza](https://github.com/eza-community/eza) - `ls` replacement
-- [ghq](https://github.com/x-motemen/ghq) - Local Git repository organizer
 - [fzf](https://github.com/PatrickF1/fzf.fish) - Interactive filtering
 
 ## How to use
