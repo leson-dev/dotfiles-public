@@ -1,8 +1,16 @@
+[core]
+    pager = delta
+[init]
+    defaultBranch = main
+[pull]
+    rebase = false
+[diff]
+    tool = nvimdiff
 [delta]
     line-numbers = true
     side-by-side = false
     features = decorations
-    syntax-theme = Monokai Extended
+    syntax-theme = ansi
 [delta "interactive"]
     keep-plus-minus-markers = true
 [delta "decorations"]
@@ -11,5 +19,5 @@
     file-style = omit
     hunk-header-decoration-style = blue box
     hunk-header-file-style = red
-    hunk-header-line-number-style = "#067a00"
+    hunk-header-line-number-style = green
     hunk-header-style = file line-number syntax

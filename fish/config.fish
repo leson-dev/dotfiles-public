@@ -1,46 +1,23 @@
-set -gx LANG 'en_US.UTF-8'
-set fish_greeting ""
-
-set -gx XDG_CONFIG_HOME $HOME/.config
-
-# theme
-set -g theme_color_scheme terminal-dark
-set -g fish_prompt_pwd_dir_length 1
-set -g theme_display_user yes
-set -g theme_hide_hostname no
-set -g theme_hostname always
-
-# aliases
-alias ls "ls -p -G"
-alias la "ls -A"
-alias ll "ls -l"
-alias lla "ll -A"
-alias g git
-alias claude-yolo "claude --dangerously-skip-permissions"
-alias pn pnpm
-command -qv nvim && alias vim nvim
-
+set -g fish_greeting
 set -gx EDITOR nvim
+# Same as the default, but set so XDG-aware tools (composer) use ~/.config
+set -gx XDG_CONFIG_HOME ~/.config
 
-set -gx PATH bin $PATH
-set -gx PATH ~/bin $PATH
-set -gx PATH ~/.local/bin $PATH
+# Earlier entries win: bob's nightly nvim before Homebrew's
+fish_add_path -gPm ~/Library/Application\ Support/bob/nvim-bin ~/.local/bin ~/.cargo/bin ~/go/bin \
+    ~/.config/composer/vendor/bin /opt/homebrew/bin /opt/homebrew/sbin
 
-# NodeJS
-set -gx PATH node_modules/.bin $PATH
+# After fish_add_path, so fnm's node stays first
+fnm env --use-on-cd --shell fish | source
 
-# Go
-set -g GOPATH $HOME/go
-set -gx PATH $GOPATH/bin $PATH
+if status is-interactive
+    alias ll 'eza -l -g --icons=auto'
+    alias lla 'll -a'
+    alias less bat
+    zoxide init fish | source
 
-# Rust
-set -gx PATH $HOME/.cargo/bin $PATH
-
-set -l ROOT_PATH (dirname (status --current-filename))
-
-source $ROOT_PATH/config-mac.fish
-
-set LOCAL_CONFIG $ROOT_PATH/config-local.fish
-if test -f $LOCAL_CONFIG
-    source $LOCAL_CONFIG
+    # Blank line between a command's output and the next prompt
+    function _prompt_newline --on-event fish_postexec
+        echo
+    end
 end
