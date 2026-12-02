@@ -1,0 +1,10 @@
+# Repo files that are not config: never link them into ~/.config
+\.git
+\.DS_Store
+^/\.gitignore
+^/\.github
+^/\.stow-local-ignore
+^/\.claude
+^/README\.md
+^/images
+^/tmp

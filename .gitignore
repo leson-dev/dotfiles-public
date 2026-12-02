@@ -1,8 +1,5 @@
 # Nvim
-dot_config/nvim/lua/craftzdog/plugins/local.lua
-dot_config/nvim/nvim-pack-lock.json
-
-# Homebrew
-Brewfile.lock.json
+nvim/lua/craftzdog/plugins/local.lua
+nvim/nvim-pack-lock.json
 
 tmp

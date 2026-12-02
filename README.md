@@ -12,15 +12,12 @@ Check out my app called [Inkdrop](https://www.inkdrop.app/)
 
 ## Contents
 
-Managed with [chezmoi](https://www.chezmoi.io/).
+Managed with [GNU Stow](https://www.gnu.org/software/stow/): `stow --no-folding -t ~/.config .` from the repo root.
 
 - Neovim config
-- [herdr](https://herdr.dev/) config (terminal workspace manager for AI agents)
-- tmux config
 - Ghostty config
 - git and lazygit config
 - fish config
-- Homebrew package list
 
 ## Neovim setup
 
@@ -39,12 +36,10 @@ Managed with [chezmoi](https://www.chezmoi.io/).
 ## Terminal setup
 
 - [Ghostty](https://ghostty.org/) - Terminal emulator
-- [herdr](https://herdr.dev/) - Workspace manager for running AI coding agents side by side, with tmux-style keybindings (prefix `ctrl+t`)
-- [tmux](https://github.com/tmux/tmux) - Terminal multiplexer
 
 ### Fonts
 
-Installed as Homebrew casks from the `Brewfile`:
+Installed as Homebrew casks:
 
 - [PlemolJP](https://github.com/yuru7/PlemolJP) (`PlemolJP Console NF`) - A mix of IBM Plex Mono and IBM Plex Sans JP
 - [BlexMono Nerd Font](https://github.com/ryanoasis/nerd-fonts)
